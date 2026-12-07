@@ -15,8 +15,10 @@ total_megabits = total_mb * 8
 transfer_seconds = total_megabits / upload_speed_mbps
 transfer_minutes = transfer_seconds / 60
 
+# Results are rounded to 2 decimal places so they are easier to read
+print("----- Storage & Transfer Estimate -----")
 print("Student:", student_name)
-print("Total storage (MB):", total_mb)
-print("Approx. total storage (GB):", total_gb)
-print("Ideal transfer time (seconds):", transfer_seconds)
-print("Ideal transfer time (minutes):", transfer_minutes)
+print("Total storage (MB):", round(total_mb, 2))
+print("Approx. total storage (GB):", round(total_gb, 2))
+print("Ideal transfer time (seconds):", round(transfer_seconds, 2))
+print("Ideal transfer time (minutes):", round(transfer_minutes, 2))
