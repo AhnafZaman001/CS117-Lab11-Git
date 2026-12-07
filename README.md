@@ -1,4 +1,4 @@
-# Storage Estimator
+# Storage Estimator - Main Version
 
 A small Python program from CS-117 Lab 10 that estimates how much storage a collection of files needs and how long it would ideally take to upload.
 
