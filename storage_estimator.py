@@ -32,6 +32,12 @@ for file_number in range(1, number_of_files + 1):
 total_gb = total_mb / 1024                  # 1024 MB = 1 GB for this lab
 transfer_seconds = (total_mb * 8) / speed_mbps   # 8 megabits per megabyte
 
+print("----- Batch Summary -----")
+print("Files processed:", number_of_files)
+print("Total size (MB):", round(total_mb, 2))
+print("Total size (GB):", round(total_gb, 2))
+print("Ideal transfer time (s):", round(transfer_seconds, 2))
+
 # ---------- Decision 1: do the files fit? ----------
 if total_gb <= available_gb:
     print("Storage result: FITS")
