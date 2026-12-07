@@ -1,24 +1,24 @@
-# CS-117 Lab 10 - Digital File Storage & Transfer Estimator
-# Author: Muhammad Ahnaf (CMS 590228, BSCS-16 Section C)
+# CS-117 Lab 12 - Digital Storage Batch Analyzer (step 1: decisions)
 
-# input() returns text, so numbers are converted with int()/float()
-student_name = input("Enter your name: ")
-file_count = int(input("Enter number of files: "))
-average_size_mb = float(input("Enter average file size in MB: "))
-upload_speed_mbps = float(input("Enter upload speed in Mbps: "))
+number_of_files = int(input("Number of files: "))
+average_mb = float(input("Average file size (MB): "))
+available_gb = float(input("Available storage (GB): "))
+speed_mbps = float(input("Transfer speed (Mbps): "))
 
-total_mb = file_count * average_size_mb
-total_gb = total_mb / 1024                 # 1 GB = 1024 MB
+total_mb = number_of_files * average_mb
+total_gb = total_mb / 1024
+transfer_seconds = (total_mb * 8) / speed_mbps
 
-# Speed is in megabits per second but size is in megabytes, so multiply by 8
-total_megabits = total_mb * 8
-transfer_seconds = total_megabits / upload_speed_mbps
-transfer_minutes = transfer_seconds / 60
+if total_gb <= available_gb:
+    print("Storage result: FITS")
+    print("Remaining GB:", round(available_gb - total_gb, 2))
+else:
+    print("Storage result: DOES NOT FIT")
+    print("Shortfall GB:", round(total_gb - available_gb, 2))
 
-# Results are rounded to 2 decimal places so they are easier to read
-print("----- Storage & Transfer Estimate -----")
-print("Student:", student_name)
-print("Total storage (MB):", round(total_mb, 2))
-print("Approx. total storage (GB):", round(total_gb, 2))
-print("Ideal transfer time (seconds):", round(transfer_seconds, 2))
-print("Ideal transfer time (minutes):", round(transfer_minutes, 2))
+if transfer_seconds < 60:
+    print("Transfer category: short")
+elif transfer_seconds <= 600:
+    print("Transfer category: moderate")
+else:
+    print("Transfer category: long")
